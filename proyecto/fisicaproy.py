@@ -48,7 +48,7 @@ v_vuelo = 800 * np.sin(np.pi * t_vuelo / 60) * np.exp(-0.02 * t_vuelo)
 def fuerza_reaccion_apoyos():
     return my_Gauss(matriz_estatica, vector_cargas)
 
-#print("La fuerza de reaccion en cada apoyo es:",fuerza_reaccion_apoyos(), "N")
+print("La fuerza de reaccion en cada apoyo es:",fuerza_reaccion_apoyos(), "N")
 
 # #El resto de metodos estan comentados, ya que no los hemos utilizado parala resolucion fisica
 # #print("La fuerza de reaccion en cada apoyo es:",(my_LU(matriz_estatica, vector_cargas)), "N")
@@ -69,7 +69,7 @@ def ecuacion_ajuste_empuje_voltaje():
 def coef_ajuste_empuje_voltaje():
     return my_linear_regression(voltaje_sensor, fuerza_real)
 
-#print("La ecuación de la recta de ajuste del voltaje emitido por el sensor piezoelectrico traducido a empuje es:", ecuacion_ajuste_empuje_voltaje())
+print("La ecuación de la recta de ajuste del voltaje emitido por el sensor piezoelectrico traducido a empuje es:", ecuacion_ajuste_empuje_voltaje())
 #print("Los coeficientes de la recta de ajuste del voltaje emitido por el sensor piezoelectrico traducido a empuje son:", coef_ajuste_empuje_voltaje)
 
 #VALIDACION FISICA: Empuje coherente con el emitido por el motor, la ordenada en el origen negativa responde al error de ajuste por la regresión lineal.
@@ -89,7 +89,7 @@ def Temp(t):
 def Temp_tiempo():
     return np.round(Temp(t_vuelo),2)
 
-#print("La temperatura a lo largo del tiempo de vuelo es:", Temp_tiempo(), "K")
+print("La temperatura a lo largo del tiempo de vuelo es:", Temp_tiempo(), "K")
 
 #VALIDACION FISICA: El cambio de troposfera a baja estratosfera estabiliza la temperatura, lo que es consistente con los resultados de la interpolación (constante a partir de los 11000 metros)
 
@@ -114,7 +114,7 @@ def df(t):
 def instante_numero_critico_Mach():
     return my_newton(f, df, 8.5)
 
-#print("El tiempo en el que el cohete alcanza el numero critico de Mach = 1.2 es:", f"{instante_numero_critico_Mach():.2f}", "s") 
+print("El tiempo en el que el cohete alcanza el numero critico de Mach = 1.2 es:", f"{instante_numero_critico_Mach():.2f}", "s") 
 
 # #El resto de metodos estan comentados, ya que no los hemos utilizado parala resolucion fisica
 #print("El tiempo en el que el cohete alcanza el numero critico de Mach = 1.2 es:", f"{my_secant(f, 0, 10):.2f}", "s")
@@ -132,7 +132,7 @@ def aceleracion_longitudinal():
 def aceleracion_longitudinal_lagrange():
     return np.round(my_lagrange(30,v_vuelo, t_vuelo ),3)
 
-#print("La aceleracion logitudonal en su tiempo de vuelo es:", aceleracion_longitudinal(), "m/s²")
+print("La aceleracion logitudonal en su tiempo de vuelo es:", aceleracion_longitudinal(), "m/s²")
 # #print("La aceleracion logitudonal en su tiempo de vuelo es:", aceleracion_longitudinal_lagrange(), "m/s²") #No usar porque Lagrange con muchos puntos es inestable, avisa de overflow, valores muy altos
 
 #VALIDACION FISICA: se permite obtener una aceleración variable, consistente con el ascenso y descenso de la sonda en magnitud y signo. 
@@ -146,8 +146,8 @@ def altitud_apogeo():
     return f"{trapezoid_integral(v_vuelo, t_vuelo):.2f}"
 def altitud_apogeo_mylinspace():
     return f"{trapezoid_integral_mylinspace(v, 0, 60, 1200):.2f}"
-
-#print("La altitud de apogeo del cohete es:", altitud_apogeo(), "m") 
-#print("La altitud de apogeo del cohete es:", altitud_apogeo_mylinspace(), "m") # Necesita una funcion y v_vuelo es un vector, hay que usarla funcion v(t) definida en el apartado 4
+ 
+print("La altitud de apogeo del cohete es:", altitud_apogeo_mylinspace(), "m") # Necesita una funcion y v_vuelo es un vector, hay que usarla funcion v(t) definida en el apartado 4
+#print("La altitud de apogeo del cohete es:", altitud_apogeo(), "m")
 
 #VALIDACION FISICA: La altitud apogeo es consistente con un tiempo de vuelo suuficiente para haber completado el ascenso. Esta altitud se encuentra entre las dos raíces de Mach 1.2, lo que reafirma la interpretación física
