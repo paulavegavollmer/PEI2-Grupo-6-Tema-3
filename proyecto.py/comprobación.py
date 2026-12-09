@@ -130,6 +130,21 @@ print("Validación integral trapezoidal con función y definición:", res_numpy_
 
 print ("¿Coinciden los resultados de la integral con datos y con función?:", np.isclose(res_my_integral, res_numpy_integral))
 
+# Simpson
+# Simpson con función continua f(t) en [0, 10] con N = 100 subintervalos
+f_test = lambda t: 3 * t**2 + 2 * t + 1
+t_test = np.linspace(0, 10, 101)
+v_test = f_test(t_test)
+
+integral_mia   = mp.my_simpson(f_test, 0, 10, 100)   # Nuestra función (f, a, b, N)
+integral_numpy = sp.simpson(v_test, x=t_test)        # Función de SciPy (ojo con x=t_test)
+
+
+print(f"\n Mi integral Simpson:{integral_mia:.6f}")
+print("NumPy Simpson:", integral_numpy)
+print("¿Coinciden los resultados de la integral con datos y con función?:", np.isclose(integral_mia, integral_numpy))
+
+
 # VALIDACIÓN DE Linspace ----------------------------------------------------
 punto_inicial=0
 punto_final=4
