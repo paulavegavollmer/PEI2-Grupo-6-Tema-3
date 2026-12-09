@@ -82,7 +82,8 @@ ax.plot( xn, yn, color="#561651", label="Ajuste lineal") # Dibuja la recta calcu
 punto, = ax.plot( 0, coef[0],'ko', markersize=10 ) # Dibuja inicialmente un círculo negro en el punto de la recta correspondiente al voltaje inicial V=0
 
 texto = ax.text(0.98,0.95,'',transform=ax.transAxes,horizontalalignment='right',verticalalignment='top',
-                        bbox=dict(facecolor='white') ) # crea un texto vacio (" ")
+                        bbox=dict(facecolor='white') ) # crea un texto vacio ('')
+# dict es que crea un diccionario donde 'facecolor':'white'
 # El transform cambia el sistema de cordenadas, ahora en vez de x e y, es izq(0)/derecha(1) o abajo(0)/arriba(1)
 # Se usa para que el texto no se mueva con el cambio de ejes x e y
 
