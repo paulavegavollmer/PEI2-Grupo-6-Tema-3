@@ -37,6 +37,8 @@ print("La fuerza de reaccion en cada apoyo es:",(my_Gauss(matriz_estatica, vecto
 # #print("La fuerza de reaccion en cada apoyo es:",(my_jacobi(matriz_estatica, vector_cargas)), "N")
 # #print("La fuerza de reaccion en cada apoyo es:",(My_gauss_seidel(matriz_estatica, vector_cargas)), "N")
 
+#VALIDACION FISICA: La distribucion de fuerzas es coherente con el peso y la masa de una sonda.
+
 #---------------------------------------------------------------------------------------
 # APARTADO 2 - CALIBRACIÓN DEL MOTOR (regresión lineal)
 #----------------------------------------------------------------------------------------
@@ -44,6 +46,8 @@ from matematicasproy import my_linear_regression
 m, c = my_linear_regression(voltaje_sensor, fuerza_real)
 ecuacion = f"F = {m:.2f}·v + {c:.2f}"
 print("La ecuación de la recta de ajuste del voltaje emitido por el sensor piezoelectrico traducido a empuje es:", ecuacion)
+
+#VALIDACION FISICA: Empuje coherente con el emitido por el motor, la ordenada en el origen negativa responde al error de ajuste por la regresión lineal.
 
 #---------------------------------------------------------------------------------------
 #APARTADO 3 - PERFIL ATMOSFERICO (Interpolacion 1D)
@@ -57,6 +61,8 @@ def Temp(t):
     return my_lagrange(alt, h_atm, T_atm)
 
 print("La temperatura a lo largo del tiempo de vuelo es:", np.round(Temp(t_vuelo),2), "K")
+
+#VALIDACION FISICA: El cambio de troposfera a baja estratosfera estabiliza la temperatura, lo que es consistente con los resultados de la interpolación (constante a partir de los 11000 metros)
 
 #----------------------------------------------------------------------------------------
 #APARTADO 4 - BUSQUEDA DEL REGIMEN TRANSONICO (Sistema no lineal)
@@ -84,12 +90,16 @@ print("El tiempo en el que el cohete alcanza el numero critico de Mach = 1.2 es:
 #print("El tiempo en el que el cohete alcanza el numero critico de Mach = 1.2 es:", f"{my_secant(f, 0, 10):.2f}", "s")
 #print("El tiempo en el que el cohete alcanza el numero critico de Mach = 1.2 es:", f"{my_bisection(f, 10, 20):.2f}", "s")
 
+#VALIDACION FISICA: tiempo de vuelo suficiente para alcanzar una velocidad de Mach 1.2, todavía durante el ascenso y nuevamente en el descenso. Se toma el primer tiempo para conocer el tiempo inicial de llegada a ese Mach, entrando en régimen transónico
+
 #----------------------------------------------------------------------------------------
 #APARTADO 5 - ACELEROMETRO VIRTUAL (Dervacion numerica)
 #----------------------------------------------------------------------------------------
 from matematicasproy import my_derivada_centrada, my_derivacion_lagrange
 print("La aceleracion logitudonal en su tiempo de vuelo es:", np.round(my_derivada_centrada(t_vuelo, v_vuelo),3), "m/s²")
 # #print(my_derivacion_lagrange(30,v_vuelo, t_vuelo )) #No usar porque Lagrange con muchos puntos es inestable, avisa de overflow, valores muy altos
+
+#VALIDACION FISICA: se permite obtener una aceleración variable, consistente con el ascenso y descenso de la sonda en magnitud y signo. El empleo de la derivación de lagrange da error, ya que es inestable al usarse muchos puntos
 
 #----------------------------------------------------------------------------------------
 #APARTADO 6 - ALTITUD APOGEO (Integracion numerica)
@@ -98,3 +108,4 @@ from matematicasproy import trapezoid_integral, trapezoid_integral_mylinspace, m
 print("La altitud de apogeo del cohete es:", f"{trapezoid_integral(v_vuelo, t_vuelo):.3f}", "m") 
 #print("La altitud de apogeo del cohete es:", f"{trapezoid_integral_mylinspace(v, 0, 60, 1200):.3f}", "m") # Necesita una funcion y v_vuelo es un vector, hay que usarla funcion v(t) definida en el apartado 4
 
+#VALIDACION FISICA: La altitud apogeo es consistente con un tiempo de vuelo suuficiente para haber completado el ascenso. Esta altitud se encuentra entre las dos raíces de Mach 1.2, lo que reafirma la interpretación física
