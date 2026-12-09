@@ -186,3 +186,15 @@ def trapezoid_integral_mylinspace(f,a,b,n):
     valores=f(dominio)
     diferencial = dominio[1] - dominio[0]
     return (diferencial / 2) * (valores[0] + 2 * sum(valores[1:-1]) + valores[-1])
+
+# INTEGRACIÓN DE SIMPSON
+
+def my_simpson(f,a,b,N):
+    if N%2 !=0 :
+        raise ValueError("N debe ser par para el método de Simpson.")
+    x = np.linspace(a, b, N + 1)
+    y = f(x)
+    h = (b - a) / N
+    
+    return (h / 3.0) * (y[0] + 4.0 * np.sum(y[1:-1:2]) + 2.0 * np.sum(y[2:-2:2]) + y[-1])
+
