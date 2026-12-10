@@ -6,7 +6,7 @@ from matematicasproy import (
     my_jacobi,
     My_gauss_seidel,
     my_linear_regression, 
-    my_lagrange,
+    my_interpolacion,
     my_newton,
     my_secant,
     my_bisection,
@@ -84,7 +84,7 @@ def h(t):
 def Temp(t):
     alt= np.clip(h(t), h_atm[0], h_atm[-1] ) # clip , limita el intervalo, que es necesario porque la funcion h(t) 
                                              #da alturas que se salen del rango de datos de h_atm, y lagrange da valores absurdos
-    return my_lagrange(alt, h_atm, T_atm)
+    return my_interpolacion(alt, h_atm, T_atm)
 
 def Temp_tiempo():
     return np.round(Temp(t_vuelo),2)
@@ -130,7 +130,7 @@ print("El tiempo en el que el cohete alcanza el numero critico de Mach = 1.2 es:
 def aceleracion_longitudinal():
     return np.round(my_derivada_centrada(t_vuelo, v_vuelo),3)
 def aceleracion_longitudinal_lagrange():
-    return np.round(my_lagrange(30,v_vuelo, t_vuelo ),3)
+    return np.round(my_interpolacion(30,v_vuelo, t_vuelo ),3)
 
 print("La aceleracion logitudonal en su tiempo de vuelo es:", aceleracion_longitudinal(), "m/s²")
 # #print("La aceleracion logitudonal en su tiempo de vuelo es:", aceleracion_longitudinal_lagrange(), "m/s²") #No usar porque Lagrange con muchos puntos es inestable, avisa de overflow, valores muy altos
