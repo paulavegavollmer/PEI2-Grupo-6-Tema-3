@@ -1,6 +1,6 @@
 import numpy as np
 import matematicasproy as mp
-from scipy.interpolate import lagrange
+import scipy.integrate as sp
 
 A_test = np.array([
     [10.0, -1.0,  2.0],
