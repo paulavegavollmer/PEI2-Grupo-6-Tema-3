@@ -61,7 +61,7 @@ yn_test = np.array([0.0, 4.0, 8.0, 12.0])
 x_test = np.array([1.0, 3.0, 5.0])
 
 # 3. Nuestra función 
-res_mio   = mp.my_lagrange(x_test, xn_test, yn_test)
+res_mio   = mp.my_interpolacion(x_test, xn_test, yn_test)
 # Función de NumPy
 res_numpy = np.interp(x_test, xn_test, yn_test)
 
