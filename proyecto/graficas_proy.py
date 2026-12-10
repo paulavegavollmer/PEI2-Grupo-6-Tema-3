@@ -122,8 +122,6 @@ fig_2 = plt.gcf()
 # Datos experimentales
 t_atm = h_atm / 300 #Como nos dan las altitudes como dato y no los tiempos, calculamos los tiempos a partir de su relacion: h(t)=300*t
 
-# Interpolador
-from scipy.interpolate import interp1d
 plt.figure()
 
 # Curva suave
