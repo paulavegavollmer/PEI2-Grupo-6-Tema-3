@@ -94,7 +94,7 @@ def my_linear_regression(a,B):
 # # 3ER APARTADO
 # # ******************************************************************
 # Interpolación de Lagrange
-def l(i,x,xn):
+def my_polinomio_lagrange(i,x,xn):
     N=len(xn)
     num=1.0
     den=1.0
@@ -103,8 +103,8 @@ def l(i,x,xn):
             num*=(x-xn[j])
             den*=(xn[i]-xn[j])
     return num/den
-def my_lagrange(x, xn, yn):
-    return np.sum([yn[i] * l(i, x, xn) for i in range(len(yn))], axis=0)
+def my_interpolacion(x, xn, yn):
+    return np.sum([yn[i] * my_polinomio_lagrange(i, x, xn) for i in range(len(yn))], axis=0)
 
 # # ******************************************************************
 # # 4TO APARTADO
