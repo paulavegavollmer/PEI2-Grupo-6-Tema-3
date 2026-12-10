@@ -95,12 +95,12 @@ class GUI:
 # ---------------------------------------------
 # IMPORTACION DE GRAFICAS
 # ---------------------------------------------
-from graficas_proy2 import fig_1
-from graficas_proy2 import fig_2
-from graficas_proy2 import fig_3
-from graficas_proy2 import fig_4
-from graficas_proy2 import fig_5
-from graficas_proy2 import fig_6
+from graficas_proy import fig_1
+from graficas_proy import fig_2
+from graficas_proy import fig_3
+from graficas_proy import fig_4
+from graficas_proy import fig_5
+from graficas_proy import fig_6
 # Importamos la figura del fichero de gráficas como si fuera una función
 
 
