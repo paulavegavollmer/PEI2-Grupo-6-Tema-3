@@ -70,7 +70,7 @@ def coef_ajuste_empuje_voltaje():
     return my_linear_regression(voltaje_sensor, fuerza_real)
 
 print("La ecuación de la recta de ajuste del voltaje emitido por el sensor piezoelectrico traducido a empuje es:", ecuacion_ajuste_empuje_voltaje())
-#print("Los coeficientes de la recta de ajuste del voltaje emitido por el sensor piezoelectrico traducido a empuje son:", coef_ajuste_empuje_voltaje)
+#print("Los coeficientes de la recta de ajuste del voltaje emitido por el sensor piezoelectrico traducido a empuje son:", coef_ajuste_empuje_voltaje())
 
 #VALIDACION FISICA: Empuje coherente con el emitido por el motor, la ordenada en el origen negativa responde al error de ajuste por la regresión lineal.
 
