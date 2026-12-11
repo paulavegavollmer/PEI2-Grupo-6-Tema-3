@@ -145,7 +145,7 @@ print("La aceleracion logitudonal en su tiempo de vuelo es:", aceleracion_longit
 def altitud_apogeo():
     return trapezoid_integral(v_vuelo, t_vuelo)
 def altitud_apogeo_mylinspace():
-    return trapezoid_integral_mylinspace(v, 0, 60, 1200)
+    return trapezoid_integral_mylinspace(v, 0, 60, 1199) # Es 1199 poruqe en la funcion de my_linspace necesita el numero de intervalos que es n-1 , siendo n el numero de nodos
  
 print("La altitud de apogeo del cohete es:", f"{altitud_apogeo_mylinspace():.2f}", "m") # Necesita una funcion y v_vuelo es un vector, hay que usarla funcion v(t) definida en el apartado 4
 #print("La altitud de apogeo del cohete es:", f"{altitud_apogeo():.2f}", "m")
