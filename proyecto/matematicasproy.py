@@ -7,7 +7,7 @@ import numpy as np
 
 def my_jacobi(A,b): 
     N=len(b)
-    max_iter=0
+    n_iter=0
     X1,X2=np.zeros(N),np.zeros(N)
     Lu = np.zeros((N,N))
     Lu[:,:]= A[:,]
@@ -17,7 +17,7 @@ def my_jacobi(A,b):
     for i in range(N):
         X2[i]=R[i]/ A[i,i]
 
-    while np.linalg.norm(X2 - X1) > 1e-10 or max_iter<100:
+    while np.linalg.norm(X2 - X1) > 1e-10 or n_iter<100:
         max_iter += 1
         X1 = X2.copy()          
         R = b - np.matmul(Lu, X1)
