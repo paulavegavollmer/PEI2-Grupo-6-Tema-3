@@ -122,7 +122,7 @@ y=[1.0,2.25,4.0,6.25,9.0,12.25,16.0,20.25,25.0]
 def funcion(x):
     return x**2 + 2*x +1  # FUNCIONES A TESTEAR
 res_my_integral=mp.trapezoid_integral(y,x)
-res_my_integral_linspace=mp.trapezoid_integral_mylinspac(funcion, 0, 4, 8) #Para que el valor del área sea el mismo el número de intervalos debe ser el mismo del de nodods(Suma de Riemann)
+res_my_integral_linspace=mp.trapezoid_integral_mylinspace(funcion, 0, 4, 8) #Para que el valor del área sea el mismo el número de intervalos debe ser el mismo del de nodods(Suma de Riemann)
 res_numpy_integral=np.trapezoid(y,x)
 
 print("\n Validación integración trapezoidal con datos:", res_my_integral)
