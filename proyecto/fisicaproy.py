@@ -143,11 +143,11 @@ print("La aceleracion logitudonal en su tiempo de vuelo es:", aceleracion_longit
 #----------------------------------------------------------------------------------------
 
 def altitud_apogeo():
-    return f"{trapezoid_integral(v_vuelo, t_vuelo):.2f}"
+    return trapezoid_integral(v_vuelo, t_vuelo)
 def altitud_apogeo_mylinspace():
-    return f"{trapezoid_integral_mylinspace(v, 0, 60, 1200):.2f}"
+    return trapezoid_integral_mylinspace(v, 0, 60, 1200)
  
-print("La altitud de apogeo del cohete es:", altitud_apogeo_mylinspace(), "m") # Necesita una funcion y v_vuelo es un vector, hay que usarla funcion v(t) definida en el apartado 4
-#print("La altitud de apogeo del cohete es:", altitud_apogeo(), "m")
+print("La altitud de apogeo del cohete es:", f"{altitud_apogeo_mylinspace():.2f}", "m") # Necesita una funcion y v_vuelo es un vector, hay que usarla funcion v(t) definida en el apartado 4
+#print("La altitud de apogeo del cohete es:", f"{altitud_apogeo():.2f}", "m")
 
 #VALIDACION FISICA: La altitud apogeo es consistente con un tiempo de vuelo suuficiente para haber completado el ascenso. Esta altitud se encuentra entre las dos raíces de Mach 1.2, lo que reafirma la interpretación física
